@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js
+node_modules/
+dist/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Git metadata stored separately for this managed workspace
+/.gitdata/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
