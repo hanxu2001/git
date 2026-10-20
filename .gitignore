@@ -17,6 +17,9 @@ Thumbs.db
 # Git metadata stored separately for this managed workspace
 /.gitdata/
 
+# Local Codex workspace configuration
+/.codex/
+
 # Secrets and local configuration
 .env
 .env.*
