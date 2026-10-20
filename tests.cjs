@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {move,canMove}=require('./game.js');
+const grid=row=>[row,[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+const r=move(grid([2,2,2,2]),'left');
+assert.deepEqual(r.board[0],[4,4,0,0]);assert.equal(r.gain,8);
+assert.deepEqual(move(grid([2,2,4,0]),'left').board[0],[4,4,0,0]);
+assert.deepEqual(move(grid([2,0,2,4]),'right').board[0],[0,0,4,4]);
+const vertical=[[2,0,0,0],[2,0,0,0],[4,0,0,0],[0,0,0,0]];
+assert.deepEqual(move(vertical,'up').board.map(r=>r[0]),[4,4,0,0]);
+assert.deepEqual(move(vertical,'down').board.map(r=>r[0]),[0,0,4,4]);
+assert.equal(move(grid([2,4,0,0]),'left').changed,false);
+assert.deepEqual(vertical,[[2,0,0,0],[2,0,0,0],[4,0,0,0],[0,0,0,0]]);
+const blocked=[[2,4,2,4],[4,2,4,2],[2,4,2,4],[4,2,4,2]];
+assert.equal(canMove(blocked),false);assert.equal(canMove(grid([2,0,0,0])),true);
+blocked[0][0]=4;assert.equal(canMove(blocked),true);
+console.log('All 2048 rule tests passed.');
